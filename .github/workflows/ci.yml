@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: homelab-2cpu-8ram
+    runs-on: homelab-public-2cpu-3ram
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v7
@@ -22,17 +22,17 @@ jobs:
 
   image:
     needs: check
-    runs-on: homelab-2cpu-8ram-dind
+    runs-on: homelab-public-2cpu-3ram-dind
     steps:
       - uses: actions/checkout@v4
       - name: build
         run: docker build -t bambu-spooldown:ci .
 
   chart:
-    runs-on: homelab-2cpu-8ram
+    runs-on: homelab-public-2cpu-3ram
     steps:
       - uses: actions/checkout@v4
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v5
       - name: lint and template
         run: |
           helm lint charts/bambu-spooldown \

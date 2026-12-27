@@ -23,7 +23,7 @@ class Notifier:
         self._url = ntfy_url
         self._map_url = map_url
         self._last_signature: tuple[tuple[int, str], ...] = ()
-        self._last_renewal_notice = 0.0
+        self._last_renewal_notice: float | None = None
 
     def send(self, title: str, body: str, click: str | None = None) -> bool:
         if not self._url:
@@ -44,7 +44,10 @@ class Notifier:
     def token_renewal_due(self, age_days: float) -> None:
         """Weekly nudge once the cloud token pair is near its ~90 day expiry."""
         now = time.monotonic()
-        if now - self._last_renewal_notice < RENEWAL_REMINDER_INTERVAL_SECONDS:
+        if (
+            self._last_renewal_notice is not None
+            and now - self._last_renewal_notice < RENEWAL_REMINDER_INTERVAL_SECONDS
+        ):
             return
         if self.send(
             "Bambu cloud token expiring",

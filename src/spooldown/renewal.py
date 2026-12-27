@@ -63,7 +63,7 @@ class Renewer:
         self._email = account_email
         self._tokens = tokens
         self._sleep = sleep
-        self._last_attempt = 0.0
+        self._last_attempt: float | None = None
 
     def renew(self) -> bool:
         """Blocking, takes minutes; call from a background thread only.
@@ -72,7 +72,10 @@ class Renewer:
         one per MIN_ATTEMPT_INTERVAL_SECONDS rather than one per loop pass.
         """
         now = time.monotonic()
-        if now - self._last_attempt < MIN_ATTEMPT_INTERVAL_SECONDS:
+        if (
+            self._last_attempt is not None
+            and now - self._last_attempt < MIN_ATTEMPT_INTERVAL_SECONDS
+        ):
             return False
         self._last_attempt = now
         not_before = datetime.now(UTC)

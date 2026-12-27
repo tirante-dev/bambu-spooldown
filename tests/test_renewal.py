@@ -68,3 +68,28 @@ def test_renew_backoff_after_failure(monkeypatch) -> None:
     assert not r.renew()
     assert not r.renew()
     assert tokens.access() == "seedacc"
+
+
+def test_first_attempt_runs_on_a_freshly_booted_host(monkeypatch) -> None:
+    clock = [60.0]
+    requests: list[str] = []
+
+    def failing_request(url, **kwargs):
+        requests.append(url)
+        raise OSError("down")
+
+    monkeypatch.setattr(renewal.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(renewal, "request_json", failing_request)
+    tokens = TokenManager(MemStore(), "seedacc", "seedref")
+    r = Renewer("http://mailpit", "a@b.c", tokens, sleep=lambda s: None)
+
+    r.renew()
+    assert len(requests) == 1
+
+    clock[0] += renewal.MIN_ATTEMPT_INTERVAL_SECONDS - 1
+    r.renew()
+    assert len(requests) == 1
+
+    clock[0] += 1
+    r.renew()
+    assert len(requests) == 2

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.4](https://github.com/tirante-dev/bambu-spooldown/compare/bambu-spooldown-v0.5.3...bambu-spooldown-v0.5.4) (2026-12-27)
+
+
+### Bug Fixes
+
+* renew the cloud token on a recently booted host ([#64](https://github.com/tirante-dev/bambu-spooldown/issues/64)) ([47800d2](https://github.com/tirante-dev/bambu-spooldown/commit/47800d2f1e979ce1ec385cab46e2bab764eedda6))
+
 ## [0.5.3](https://github.com/tirante-dev/bambu-spooldown/compare/bambu-spooldown-v0.5.2...bambu-spooldown-v0.5.3) (2026-10-20)
 
 

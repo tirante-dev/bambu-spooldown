@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.4](https://github.com/tirante-dev/bambu-spooldown/compare/bambu-spooldown-chart-v0.5.3...bambu-spooldown-chart-v0.5.4) (2026-12-27)
+
+
+### Bug Fixes
+
+* **helm:** update chart app version to 0.5.4 ([#66](https://github.com/tirante-dev/bambu-spooldown/issues/66)) ([543cfbb](https://github.com/tirante-dev/bambu-spooldown/commit/543cfbbe75a621de6a766c93980a71ea08ce0b04))
+
 ## [0.5.3](https://github.com/tirante-dev/bambu-spooldown/compare/bambu-spooldown-chart-v0.5.2...bambu-spooldown-chart-v0.5.3) (2026-10-20)
 
 

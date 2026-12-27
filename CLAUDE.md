@@ -88,8 +88,9 @@ printer MQTT report ──▶ tracker (job state machine)
   `registry.ahkc.win/bambu-spooldown/bambu-spooldown` (semver + `latest`);
   chart releases push the chart under `charts/bambu-spooldown` to
   `oci://registry.ahkc.win/bambu-spooldown/charts`. Semver image tags are
-  immutable in Harbor. CI runs on the org-wide homelab runners:
-  `homelab-2cpu-3ram`, and `homelab-2cpu-3ram-dind` for jobs that need Docker.
+  immutable in Harbor. CI runs on the homelab runners open to public
+  repos: `homelab-public-2cpu-3ram`, and `homelab-public-2cpu-3ram-dind` for
+  jobs that need Docker. Labels without `public` queue forever.
 - The homelab cluster consumes the chart via its ApplicationSet; deployment
   values live in the homelab repo, not here.
 
